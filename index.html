@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pare e verifique antes de clicar — Fricon Brasil</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --teal: #3aada0;
+      --teal-dark: #2d9d91;
+      --teal-soft: #e8f7f5;
+      --warn: #fbc02d;
+      --warn-soft: #fff8e1;
+      --ink: #1f2937;
+      --muted: #5b6470;
+      --line: #e6e6e6;
+    }
+
+    body {
+      background-color: #d8d8d8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .icons-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 52px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .fricon-logo-img { height: 64px; width: auto; mix-blend-mode: multiply; }
+    .carta-img { height: 116px; width: auto; }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .description {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 590px;
+      margin: 0 auto 36px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--teal);
+      color: #fff;
+      padding: 17px 54px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+    .btn:hover  { background-color: var(--teal-dark); }
+    .btn:active { background-color: #278f84; }
+
+    /* ── WRAPPER ──────────────────────────────────────────── */
+    .recs-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── CARD ─────────────────────────────────────────────── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .card-intro {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* ── THE ONE BIG IDEA ─────────────────────────────────── */
+    .rule-card {
+      background: var(--teal);
+      color: #fff;
+      text-align: center;
+      padding: 40px 32px;
+    }
+    .rule-eyebrow {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 14px;
+    }
+    .rule-headline {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .rule-sub {
+      font-size: 17px;
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    /* ── REPEAT BANNER (reinforces the main message) ──────── */
+    .repeat-banner {
+      background: var(--teal-soft);
+      border: 1px solid #bfe6e1;
+      border-radius: 10px;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    /* ── SIGNAL GRID (standardized warning signs) ─────────── */
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .signal {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .signal-emoji { font-size: 22px; line-height: 1; }
+    .signal-name {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 6px 0 4px;
+    }
+    .signal-text { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    /* ── TIP BOX (golden rule) ────────────────────────────── */
+    .tip {
+      background: #e8f5e9;
+      border: 1px solid #4caf50;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #1f3d2a;
+    }
+    .tip strong { color: #2e7d32; }
+
+    /* ── INFOGRAPHIC / ZOOM ───────────────────────────────── */
+    .infographic-container { position: relative; display: block; }
+    #phishingImage {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: crosshair;
+      display: block;
+    }
+    #zoomBox {
+      position: absolute;
+      left: calc(100% + 20px);
+      top: 0;
+      width: 400px;
+      height: 250px;
+      border: 2px solid var(--warn);
+      border-radius: 8px;
+      background-repeat: no-repeat;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+      display: none;
+      z-index: 1000;
+    }
+    @media (max-width: 980px) { #zoomBox { display: none !important; } }
+
+    /* ── ACCORDION ────────────────────────────────────────── */
+    details {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    details:last-child { margin-bottom: 0; }
+
+    summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+      user-select: none;
+      background: #fafafa;
+      transition: background 0.15s;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: #f3f3f3; }
+
+    .acc-chevron { width: 20px; height: 20px; color: var(--teal); transition: transform 0.2s; flex-shrink: 0; }
+    details[open] .acc-chevron { transform: rotate(180deg); }
+
+    .acc-body {
+      padding: 16px 18px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .acc-body ul { padding-left: 20px; margin: 8px 0; }
+    .acc-body li { margin-bottom: 6px; }
+    .acc-body p { margin-top: 12px; }
+    .acc-example {
+      background: #f6f7f9;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-style: italic;
+      color: #444;
+      margin-top: 12px;
+    }
+
+    /* ── STEPS (what to do) ───────────────────────────────── */
+    .step-list { display: flex; flex-direction: column; gap: 14px; }
+    .step-item { display: flex; align-items: center; gap: 16px; }
+    .step-num {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800;
+    }
+    .step-text { font-size: 16px; color: var(--ink); line-height: 1.5; }
+
+    /* ── EMAIL EXAMPLE ────────────────────────────────────── */
+    .email-preview { padding: 0; overflow: hidden; }
+    .email-preview-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 20px;
+      background: #f5f6f7;
+      border-bottom: 1px solid #e8e8e8;
+      font-size: 14px; font-weight: 600; color: #333;
+    }
+    .email-body-wrap { padding: 22px 24px 24px; }
+    .email-shot {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .email-caption {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .spot-box {
+      background: var(--warn-soft);
+      border: 1px solid #f0d97a;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+    .spot-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+    .spot-box ul { padding-left: 20px; margin: 0; }
+    .spot-box li { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+    .spot-box li:last-child { margin-bottom: 0; }
+    .spot-box li strong { color: var(--ink); }
+    .spot-box code, .acc-body code {
+      background: #fdf2c4;
+      border: 1px solid #f0d97a;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 13px;
+      color: #7a5b00;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .spot-box .wrong { color: #c0392b; font-style: italic; font-weight: 600; }
+    .spot-box .right { color: #2e7d32; font-style: italic; font-weight: 600; }
+
+    /* ── CONFIRMATION ─────────────────────────────────────── */
+    .confirmation {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 36px 32px;
+    }
+    .confirmation-icon { margin-bottom: 18px; }
+    .confirmation-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .confirmation-subtitle {
+      font-size: 15px; color: var(--muted);
+      margin-bottom: 24px; max-width: 420px; line-height: 1.55;
+    }
+    .btn-confirm {
+      background-color: var(--teal); color: #fff;
+      padding: 14px 52px; border-radius: 8px;
+      font-size: 16px; font-weight: 600; border: none; cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+    .btn-confirm:hover { background-color: var(--teal-dark); }
+    .btn-confirm.done  { background-color: #27ae60; cursor: default; }
+
+    .done-message {
+      margin-top: 26px;
+      padding: 24px 22px;
+      width: 100%;
+      max-width: 460px;
+      background: var(--teal-soft);
+      border: 1px solid #bfe6e1;
+      border-radius: 12px;
+      animation: doneIn 0.35s ease;
+    }
+    .done-emoji { font-size: 40px; line-height: 1; margin-bottom: 10px; }
+    .done-title { font-size: 19px; font-weight: 800; color: var(--teal-dark); margin-bottom: 10px; }
+    .done-text { font-size: 15px; color: var(--ink); line-height: 1.6; }
+    .done-text + .done-text { margin-top: 10px; }
+    @keyframes doneIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 600px) {
+      h1 { font-size: 26px; }
+      .description { font-size: 15px; }
+      .rule-headline { font-size: 24px; }
+      .icons-row { gap: 28px; }
+      .fricon-logo-img { height: 48px; }
+      .carta-img { height: 86px; }
+      .btn { padding: 15px 38px; font-size: 16px; width: 100%; max-width: 320px; }
+      .card { padding: 22px 18px; }
+      .signal-grid { grid-template-columns: 1fr; }
+      .email-body-wrap { padding: 16px 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-content">
+
+      <div class="icons-row">
+        <img class="fricon-logo-img" src="fricon.png" alt="Fricon Cooling Life" />
+        <img class="carta-img" src="carta.png" alt="Envelope com aviso" />
+      </div>
+
+      <h1>Pare e verifique<br>antes de clicar</h1>
+
+      <span class="hero-tagline">Na dúvida, não clique. Verifique primeiro.</span>
+
+      <p class="description">
+        Você acabou de receber um e-mail de teste da Fricon Brasil. Pode ficar
+        tranquilo: foi só um exercício para a gente aprender, juntos, a
+        reconhecer mensagens suspeitas no dia a dia. É mais simples do que parece
+        — basta prestar atenção a alguns sinais.
+      </p>
+
+      <a href="#conteudo" class="btn">Quero aprender a me proteger</a>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CONTEÚDO
+  ════════════════════════════════════════════════════════ -->
+  <div id="conteudo" class="recs-wrapper">
+
+    <!-- ── A ideia principal ── -->
+    <div class="card rule-card">
+      <div class="rule-eyebrow">A regra mais importante</div>
+      <div class="rule-headline">Pare e verifique<br>antes de clicar.</div>
+      <p class="rule-sub">
+        Se uma mensagem te deixa com pressa ou com dúvida, respire e confira
+        antes de fazer qualquer coisa. Nenhuma pressa é maior que a sua segurança.
+      </p>
+    </div>
+
+    <!-- ── Sinais de alerta ── -->
+    <div class="card">
+      <h2 class="card-title">6 sinais para ficar de olho</h2>
+      <p class="card-intro">
+        Você não precisa entender de computador para perceber quando algo está
+        estranho. Quando vir um destes sinais, desconfie:
+      </p>
+
+      <div class="signal-grid">
+
+        <div class="signal">
+          <span class="signal-emoji">⏰</span>
+          <span class="signal-name">Pedem pressa</span>
+          <span class="signal-text">"Clique agora!", "Sua conta será bloqueada hoje!". Quem tem pressa quer que você não pense.</span>
+        </div>
+
+        <div class="signal">
+          <span class="signal-emoji">🔗</span>
+          <span class="signal-name">Link que você não conhece</span>
+          <span class="signal-text">Um endereço estranho ou diferente do site que você costuma usar.</span>
+        </div>
+
+        <div class="signal">
+          <span class="signal-emoji">📎</span>
+          <span class="signal-name">Arquivo que você não esperava</span>
+          <span class="signal-text">Chegou um anexo do nada, pedindo para abrir. Se não esperava, desconfie.</span>
+        </div>
+
+        <div class="signal">
+          <span class="signal-emoji">🔐</span>
+          <span class="signal-name">Pedem senha ou seus dados</span>
+          <span class="signal-text">Senha, código do celular ou dados do banco. Empresa séria não pede isso por mensagem.</span>
+        </div>
+
+        <div class="signal">
+          <span class="signal-emoji">📧</span>
+          <span class="signal-name">Remetente estranho</span>
+          <span class="signal-text">O nome parece confiável, mas o endereço de e-mail é esquisito ou desconhecido.</span>
+        </div>
+
+        <div class="signal">
+          <span class="signal-emoji">✍️</span>
+          <span class="signal-name">Erros e coisas sem sentido</span>
+          <span class="signal-text">Erros de português, saudação genérica ou informações que não batem com a sua vida.</span>
+        </div>
+
+      </div>
+
+      <div class="tip">
+        <strong>💡 Regra de ouro:</strong> se a mensagem pede pressa, senha,
+        seus dados ou para abrir um arquivo — <strong>pare e verifique antes de clicar.</strong>
+      </div>
+    </div>
+
+    <!-- ── Reforço da mensagem ── -->
+    <div class="repeat-banner">
+      Na dúvida, não clique. Verifique primeiro. 👀
+    </div>
+
+    <!-- ── Infográfico interativo ── -->
+    <div class="card">
+      <h2 class="card-title">Veja um exemplo, sinal por sinal</h2>
+      <p class="card-intro">
+        Passe o mouse sobre a imagem para ampliar e enxergar os detalhes que
+        denunciam um golpe. 🔎
+      </p>
+
+      <div class="infographic-container">
+        <img id="phishingImage" src="example.png" alt="Exemplo de mensagem suspeita com os sinais de alerta destacados" />
+        <div id="zoomBox"></div>
+      </div>
+    </div>
+
+    <!-- ── O que observar ── -->
+    <div class="card">
+      <h2 class="card-title">O que observar em uma mensagem?</h2>
+      <p class="card-intro">Toque em cada item para ver, em poucas palavras, o que olhar.</p>
+
+      <details>
+        <summary>
+          <span>🔗 Links</span>
+          <svg class="acc-chevron" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.5774 5.25105C11.9028 4.91632 12.4305 4.91632 12.7559 5.25105C13.0814 5.58579 13.0814 6.1285 12.7559 6.46323L8.58926 10.7489C8.26382 11.0837 7.73618 11.0837 7.41075 10.7489L3.24408 6.46324C2.91864 6.1285 2.91864 5.58579 3.24408 5.25105C3.56951 4.91632 4.09715 4.91632 4.42259 5.25105L8 8.93067L11.5774 5.25105Z"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p><strong>Desconfie antes de clicar.</strong></p>
+          <ul>
+            <li>O link promete resolver um problema com urgência.</li>
+            <li>O endereço parece estranho ou diferente do de sempre.</li>
+            <li>O texto diz uma coisa, mas o link leva para outro lugar.</li>
+          </ul>
+          <p class="acc-example">"Sua conta será bloqueada. Clique aqui para resolver."</p>
+          <p>Na dúvida, não clique. Procure a empresa por um caminho que você já conhece.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>📎 Arquivos</span>
+          <svg class="acc-chevron" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.5774 5.25105C11.9028 4.91632 12.4305 4.91632 12.7559 5.25105C13.0814 5.58579 13.0814 6.1285 12.7559 6.46323L8.58926 10.7489C8.26382 11.0837 7.73618 11.0837 7.41075 10.7489L3.24408 6.46324C2.91864 6.1285 2.91864 5.58579 3.24408 5.25105C3.56951 4.91632 4.09715 4.91632 4.42259 5.25105L8 8.93067L11.5774 5.25105Z"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p><strong>Não abra arquivos inesperados.</strong></p>
+          <ul>
+            <li>Você não estava esperando aquele arquivo.</li>
+            <li>Quem enviou é desconhecido.</li>
+            <li>A mensagem insiste para você abrir na hora.</li>
+          </ul>
+          <p class="acc-example">"Abra o anexo agora para não perder o prazo."</p>
+          <p>Na dúvida, confirme com a pessoa ou a empresa antes de abrir.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>📧 Quem enviou</span>
+          <svg class="acc-chevron" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.5774 5.25105C11.9028 4.91632 12.4305 4.91632 12.7559 5.25105C13.0814 5.58579 13.0814 6.1285 12.7559 6.46323L8.58926 10.7489C8.26382 11.0837 7.73618 11.0837 7.41075 10.7489L3.24408 6.46324C2.91864 6.1285 2.91864 5.58579 3.24408 5.25105C3.56951 4.91632 4.09715 4.91632 4.42259 5.25105L8 8.93067L11.5774 5.25105Z"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p>O nome que aparece pode parecer de confiança, mas o endereço de e-mail pode ser falso.</p>
+          <p class="acc-example">Nome: Equipe de Segurança<br>E-mail: seguranca@empresa-protecao123.com</p>
+          <p>Confira sempre o endereço completo de quem mandou.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>⏰ Mensagens com pressa</span>
+          <svg class="acc-chevron" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.5774 5.25105C11.9028 4.91632 12.4305 4.91632 12.7559 5.25105C13.0814 5.58579 13.0814 6.1285 12.7559 6.46323L8.58926 10.7489C8.26382 11.0837 7.73618 11.0837 7.41075 10.7489L3.24408 6.46324C2.91864 6.1285 2.91864 5.58579 3.24408 5.25105C3.56951 4.91632 4.09715 4.91632 4.42259 5.25105L8 8.93067L11.5774 5.25105Z"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p>Golpistas usam a pressa para você agir sem pensar.</p>
+          <ul>
+            <li>"Última chance!"</li>
+            <li>"Sua conta será bloqueada hoje!"</li>
+            <li>"Faça isso imediatamente!"</li>
+          </ul>
+          <p>Quanto mais pressa pedirem, mais calma você deve ter.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>🔐 Pedido de senha ou dados</span>
+          <svg class="acc-chevron" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.5774 5.25105C11.9028 4.91632 12.4305 4.91632 12.7559 5.25105C13.0814 5.58579 13.0814 6.1285 12.7559 6.46323L8.58926 10.7489C8.26382 11.0837 7.73618 11.0837 7.41075 10.7489L3.24408 6.46324C2.91864 6.1285 2.91864 5.58579 3.24408 5.25105C3.56951 4.91632 4.09715 4.91632 4.42259 5.25105L8 8.93067L11.5774 5.25105Z"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p>Banco e empresas sérias quase nunca pedem isso por mensagem.</p>
+          <p><strong>Desconfie se pedirem:</strong></p>
+          <ul>
+            <li>A senha da sua conta.</li>
+            <li>O código que chega no seu celular.</li>
+            <li>Os dados do seu banco.</li>
+            <li>O número completo do cartão.</li>
+          </ul>
+          <p>Na dúvida, não responda e confirme pelos canais oficiais.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>⚠️ Erros e coisas estranhas</span>
+          <svg class="acc-chevron" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.5774 5.25105C11.9028 4.91632 12.4305 4.91632 12.7559 5.25105C13.0814 5.58579 13.0814 6.1285 12.7559 6.46323L8.58926 10.7489C8.26382 11.0837 7.73618 11.0837 7.41075 10.7489L3.24408 6.46324C2.91864 6.1285 2.91864 5.58579 3.24408 5.25105C3.56951 4.91632 4.09715 4.91632 4.42259 5.25105L8 8.93067L11.5774 5.25105Z"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p>Muitos golpes têm pequenos descuidos que entregam a farsa.</p>
+          <ul>
+            <li>Erros de português.</li>
+            <li>Logotipo borrado ou diferente do normal.</li>
+            <li>Saudações genéricas como "Prezado usuário".</li>
+            <li>Informações que não fazem sentido para você.</li>
+          </ul>
+          <p>Um sinal sozinho não prova nada, mas vários juntos merecem atenção.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ── O que fazer ── -->
+    <div class="card">
+      <h2 class="card-title">Recebeu uma mensagem suspeita? Faça assim</h2>
+      <p class="card-intro">Três passos simples, na ordem:</p>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <span class="step-text">Não clique em nada e não abra os arquivos da mensagem.</span>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <span class="step-text">Avise alguém de confiança ou a equipe de tecnologia da empresa.</span>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <span class="step-text">Apague a mensagem.</span>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Lembre sempre:</strong> na dúvida, não clique. Verifique primeiro.
+      </div>
+    </div>
+
+    <!-- ── Exemplo de e-mail ── -->
+    <div class="card email-preview">
+      <div class="email-preview-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M20.3697 4.33022C19.9591 4.11914 19.4935 4 19 4H5C4.5115 4 4.05026 4.11676 3.64269 4.32389L4.9692 5.51926L11.3415 11.095C11.7185 11.4249 12.2814 11.4249 12.6585 11.095L19.0307 5.51931L20.3697 4.33022Z" fill="#555"/>
+          <path d="M2.26204 5.77199C2.09367 6.14681 2 6.56247 2 7V17C2 18.6569 3.34315 20 5 20H19C20.6569 20 22 18.6569 22 17V7C22 6.56745 21.9085 6.15628 21.7437 5.78482L20.3532 7.01962L13.9755 12.6001C12.8444 13.5898 11.1555 13.5898 10.0244 12.6001L3.64669 7.0196L2.26204 5.77199Z" fill="#555"/>
+        </svg>
+        <span>Este foi o e-mail do teste</span>
+      </div>
+
+      <div class="email-body-wrap">
+        <img class="email-shot" src="image.png" alt="E-mail do teste recebido na caixa de entrada, com os erros de português destacados em amarelo" />
+        <p class="email-caption">À primeira vista parece um e-mail comum — mas, olhando com calma, vários detalhes entregam o golpe. Os erros de português estão <strong>destacados em amarelo</strong> na imagem acima.</p>
+
+        <div class="spot-box">
+          <div class="spot-title">O que dava para notar nesta mensagem:</div>
+          <ul>
+            <li>
+              <strong>✍️ Erros de português e de acentuação.</strong>
+              Repare nas palavras destacadas em amarelo: está escrito
+              <span class="wrong">"colocaran"</span> (o certo é <span class="right">"colocaram"</span>),
+              <span class="wrong">"criterios"</span> e <span class="wrong">"noticia"</span> sem acento
+              (o certo é <span class="right">"critérios"</span> e <span class="right">"notícia"</span>) e ainda
+              <span class="wrong">"produtos que atende"</span> no lugar de <span class="right">"atendem"</span>.
+              Empresa séria revisa o que envia — vários erros assim juntos são um forte sinal de golpe.
+            </li>
+            <li>
+              <strong>📧 O domínio do remetente não é o da Fricon.</strong>
+              A mensagem veio de <code>...@internal-mail.com</code>. Se fosse mesmo da Fricon,
+              o endereço terminaria em <code>@fricon.com.br</code> ou <code>@fricon.pt</code>.
+              O que vem depois do "@" é a parte que mais importa — e aqui ela simplesmente não bate.
+            </li>
+            <li>
+              <strong>👤 Um remetente que você nunca viu.</strong>
+              Quem enviou foi <code>information@internal-mail.com</code>. Pergunte a si mesmo:
+              você já recebeu alguma mensagem desse endereço antes? Se a resposta é "não",
+              o melhor é desconfiar antes de qualquer clique.
+            </li>
+            <li>
+              <strong>📰 Uma notícia boa demais — e sem ninguém confirmando.</strong>
+              "Fricon entre as Top 3 do Mundo" chama a atenção, mas você ouviu alguém comentar
+              isso por aqui? Viu a notícia em algum outro lugar oficial? Antes de clicar,
+              confirme se ela é mesmo verdadeira por um canal que você já conhece.
+            </li>
+            <li>
+              <strong>👉 Empurra você direto para um botão.</strong>
+              Em vez de uma conversa normal, a mensagem só quer que você clique em
+              "Ler notícia" o quanto antes — pressa é exatamente o que o golpista precisa.
+            </li>
+          </ul>
+        </div>
+
+        <div class="repeat-banner" style="margin-top:18px;">
+          Na dúvida, não clique. Verifique primeiro.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Confirmação ── -->
+    <div class="card confirmation">
+      <div class="confirmation-icon">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="#e8f7f5" stroke="#3aada0" stroke-width="2.5"/>
+          <path d="M28 40 L36 48 L54 30" stroke="#3aada0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="confirmation-title">Tudo certo!</h2>
+      <p class="confirmation-subtitle">
+        Agora você já sabe: se algo parecer estranho, urgente ou inesperado,
+        pare e verifique antes de clicar. Toque no botão para confirmar que leu.
+      </p>
+      <button class="btn-confirm" id="confirmBtn" onclick="confirmRead()">Li e entendi</button>
+
+      <div class="done-message" id="doneMessage" hidden>
+        <div class="done-emoji">✅</div>
+        <h3 class="done-title">Teste concluído!</h3>
+        <p class="done-text">
+          Obrigado por participar. <strong>Em breve você receberá um convite para
+          um treinamento de segurança</strong>, onde vamos reforçar, com calma,
+          tudo o que vimos aqui.
+        </p>
+        <p class="done-text">
+          Você já pode fechar esta página. E lembre sempre:
+          <strong>na dúvida, não clique. Verifique primeiro.</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function confirmRead() {
+      const btn = document.getElementById('confirmBtn');
+      btn.textContent = 'Confirmado ✓';
+      btn.classList.add('done');
+      btn.disabled = true;
+
+      const msg = document.getElementById('doneMessage');
+      msg.hidden = false;
+      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+
+  <script>
+    const img = document.getElementById("phishingImage");
+    const zoomBox = document.getElementById("zoomBox");
+    const zoomLevel = 2.5;
+
+    img.addEventListener("mousemove", function(e) {
+      const rect = img.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const xPercent = (x / rect.width) * 100;
+      const yPercent = (y / rect.height) * 100;
+
+      zoomBox.style.display = "block";
+      zoomBox.style.backgroundImage = `url(${img.src})`;
+      zoomBox.style.backgroundSize = `${rect.width * zoomLevel}px ${rect.height * zoomLevel}px`;
+      zoomBox.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+    });
+
+    img.addEventListener("mouseleave", () => {
+      zoomBox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
